@@ -32,30 +32,19 @@ Die Funktionen des Logikmoduls sind unter [Applikationsbeschreibung-Logik](https
 <!-- DOC HelpContext="Dokumentation" -->
 Mit diesem Modul können Schaltaktorkanäle parametrisiert werden.
 
-### **Hardware**
+Die Leistungsmessung (Wirkleistung, Strom, Spannung, Gesamtwerte, Lastüberwachung) ist nicht Teil des Schaltaktors, sie steht im Modul Leistungsmessung (OFM-PowerSensor).
 
-In diesem Bereich wird die verwendete Hardware ausgewählt.
-
-<!-- DOC -->
-#### **Hardware-Variante**
-
-Basierend auf dieser Auswahl werden einige Konfigurationsoptionen ein- bzw. ausgeblendet.
-
-##### **Ausgaben**
-
-Verschiedene KO-Ausgaben können hier aktiviert werden. Die Leistungsmessung (Wirkleistung, Strom, Spannung, Gesamtwerte, Lastüberwachung) ist nicht Teil des Schaltaktors, sie steht im Modul Leistungsmessung (OFM-PowerSensor).
-
-##### **Frontbedienung**
+### **Frontbedienung**
 
 Zusätzliche Optionen für Hardware mit Frontbedienmöglichkeit.
 
 <!-- DOC -->
-###### **Frontbedienung aktivieren**
+#### **Frontbedienung aktivieren**
 
 Hier kann die Option zur Frontbedienung auf Wunsch deaktiviert werden.
 
 <!-- DOC -->
-###### **LED-Ausgabe aktivieren**
+#### **LED-Ausgabe aktivieren**
 
 Hier kann die LED-Anzeige eingeschalteter Kanäle auf Wunsch beispielsweise zum Strom sparen deaktiviert werden.
 

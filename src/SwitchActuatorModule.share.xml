@@ -2,7 +2,6 @@
 <?xml-model href="../../../../Organization/knxprod-support/knx_project_20/knx-editor.xsd" type="application/xml" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <KNX xmlns:op="http://github.com/OpenKNX/OpenKNXproducer" xmlns="http://knx.org/xml/project/20" CreatedBy="KNX MT" ToolVersion="5.1.255.16695">
   <op:config name="%SWA_NumChannelsDefault%" value="%N%" />
-  <op:config name="%SWA_HardwareSelect%" value="0" />
   <op:config name="%SWA_HasFrontControls%" value="0" />
   <!-- the hardware detects the loss of the (bus) voltage (SAVE_INTERRUPT_PIN, savePower()/restorePower()). 0: "bei
        Busspannungsverlust/-wiederkehr" are hidden (e.g. KNX IP devices without such a detection) -->
@@ -23,17 +22,6 @@
               <!-- Number of channels (module specific) -->
               <ParameterType Id="%AID%_PT-SWANumChannels" Name="SWANumChannels">
                 <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="%N%" />
-              </ParameterType>
-              <ParameterType Id="%AID%_PT-SWANumChannels8" Name="SWANumChannels8">
-                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="8" />
-              </ParameterType>
-              <ParameterType Id="%AID%_PT-SWANumChannels6" Name="SWANumChannels6">
-                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="6" />
-              </ParameterType>
-              <ParameterType Id="%AID%_PT-SWAHardwareVariant" Name="SWAHardwareVariant">
-                <TypeRestriction Base="Value" SizeInBit="4" UIHint="DropDown">
-                  <Enumeration Text="8-fach ohne Strommessung" Value="0" Id="%ENID%" />
-                </TypeRestriction>
               </ParameterType>
               <!-- channel activity; the former value 2 "Funktionslos" is the parameter "Suspendiert" (Ch%C%Suspended) since 2026-12-12 -->
               <ParameterType Id="%AID%_PT-SWAChannelActive" Name="SWAChannelActive">
@@ -510,18 +498,17 @@
               <Parameter Id="%AID%_P-%TT%00035" Name="HardwareVariantHasFrontControls" ParameterType="%AID%_PT-CheckBox" Text="" Value="%SWA_HasFrontControls%" Access="None" />
               <!-- the hardware detects the loss of the (bus) voltage: default from %SWA_HasPowerLossDetection% -->
               <Parameter Id="%AID%_P-%TT%00036" Name="HardwareVariantHasPowerLossDetection" ParameterType="%AID%_PT-CheckBox" Text="" Value="%SWA_HasPowerLossDetection%" Access="None" />
-              <!-- hardware with power measurement (AB-SmartHouse variant): no longer evaluated by the module since 2026-11-28 (the roller
-                   shutter reads the current from a KO, operating hours counters are in OFM-Meter), kept for applications that set it -->
+              <!-- hardware with a power measurement per relay: set by the application (Assign), offers the automatic travel time
+                   measurement of the roller shutter -->
               <Parameter Id="%AID%_P-%TT%00004" Name="HardwareVariantCanMeasure" ParameterType="%AID%_PT-OnOffYesNo" Text="" Value="0" Access="None"/>
               <!-- set by the application (Assign), if the hardware has a temperature sensor -->
               <Parameter Id="%AID%_P-%TT%00019" Name="HardwareVariantHasTemperature" ParameterType="%AID%_PT-OnOffYesNo" Text="" Value="0" Access="None"/>
-              <Parameter Id="%AID%_P-%TT%00017" Name="VisibleChannels8" ParameterType="%AID%_PT-SWANumChannels8" Text="Verfügbare Kanäle" Value="8" SuffixText=" von 8"/>
-              <Parameter Id="%AID%_P-%TT%00018" Name="VisibleChannels6" ParameterType="%AID%_PT-SWANumChannels6" Text="Verfügbare Kanäle" Value="6" SuffixText=" von 6"/>
+              <!-- the published ids UP-%TT%00003 "Hardware-Variante" and P-%TT%00017/P-%TT%00018 "Verfügbare Kanäle" (8/6) of the
+                   removed hardware selection are not reused -->
               <Union SizeInBit="16">
                 <Memory CodeSegment="%AID%_RS-04-00000" Offset="0" BitOffset="0" />
                 <Parameter Id="%AID%_UP-%TT%00001" Name="VisibleChannels" ParameterType="%AID%_PT-SWANumChannels" Offset="0" BitOffset="0" Text="Verfügbare Kanäle" Value="%SWA_NumChannelsDefault%" SuffixText=" von %N%" Access="None"/>
-                <Parameter Id="%AID%_UP-%TT%00003" Name="HardwareVariant" ParameterType="%AID%_PT-SWAHardwareVariant" Offset="1" BitOffset="0" Text="Hardware-Variante" Value="0" />
-                <!-- 3 bits free -->
+                <!-- byte 1 free (formerly the hardware variant) -->
               </Union>
               <!-- the published ids UP-%TT%00005 to UP-%TT%00014 "Gesamtleistung senden"/"Gesamtstrom senden" (measurement, now in OFM-PowerSensor) are not reused -->
               <Union SizeInBit="8">
@@ -560,12 +547,9 @@
               <ParameterRef Id="%AID%_P-%TT%00002_R-%TT%0000201" RefId="%AID%_P-%TT%00002" />
               <ParameterRef Id="%AID%_P-%TT%00035_R-%TT%0003501" RefId="%AID%_P-%TT%00035" />
               <ParameterRef Id="%AID%_P-%TT%00036_R-%TT%0003601" RefId="%AID%_P-%TT%00036" />
-              <ParameterRef Id="%AID%_UP-%TT%00003_R-%TT%0000301" RefId="%AID%_UP-%TT%00003" />
               <ParameterRef Id="%AID%_P-%TT%00004_R-%TT%0000401" RefId="%AID%_P-%TT%00004" />
               <ParameterRef Id="%AID%_UP-%TT%00015_R-%TT%0001501" RefId="%AID%_UP-%TT%00015" />
               <ParameterRef Id="%AID%_UP-%TT%00016_R-%TT%0001601" RefId="%AID%_UP-%TT%00016" />
-              <ParameterRef Id="%AID%_P-%TT%00017_R-%TT%0001701" RefId="%AID%_P-%TT%00017" />
-              <ParameterRef Id="%AID%_P-%TT%00018_R-%TT%0001801" RefId="%AID%_P-%TT%00018" />
               <ParameterRef Id="%AID%_P-%TT%00019_R-%TT%0001901" RefId="%AID%_P-%TT%00019" />
               <ParameterRef Id="%AID%_UP-%TT%00020_R-%TT%0002001" RefId="%AID%_UP-%TT%00020" />
               <ParameterRef Id="%AID%_UP-%TT%00021_R-%TT%0002101" RefId="%AID%_UP-%TT%00021" />
@@ -654,38 +638,10 @@
                 <!-- horizontal rulers: at the start of each (conditional) section. The page starts with the headline and
                      every ruler is followed by its section, so a ruler never stands alone, twice or at the end -->
 
-                <choose ParamRefId="%AID%_P-1000099_R-100009901"> <!-- Static 0 -->
-                  <when test="!=%SWA_HardwareSelect%">
-                    <ParameterSeparator Id="%AID%_PS-nnn" Text="" UIHint="HorizontalRuler" />
-                    <ParameterSeparator Id="%AID%_PS-nnn" Text="Hardware" UIHint="Headline" />
-                    <ParameterRefRef RefId="%AID%_UP-%TT%00003_R-%TT%0000301" IndentLevel="1" HelpContext="%DOC%" />
-                    <choose ParamRefId="%AID%_UP-%TT%00003_R-%TT%0000301">
-                      <when test="1"> <!-- AB-SmartHouse: With Current Measure -->
-                        <Assign TargetParamRefRef="%AID%_P-%TT%00004_R-%TT%0000401" Value="1" /> <!-- HardwareVariantCanMeasure -->
-                      </when>
-                    </choose>
-                  </when>
-                  <when test="%SWA_HardwareSelect%">
-                    <Assign TargetParamRefRef="%AID%_UP-%TT%00003_R-%TT%0000301" Value="15" />
-                  </when>
-                </choose>
-
                 <ParameterRefRef RefId="%AID%_P-%TT%00002_R-%TT%0000201" />
                 <choose ParamRefId="%AID%_P-%TT%00002_R-%TT%0000201">
                   <when test="!=%N%">
-                    <choose ParamRefId="%AID%_UP-%TT%00003_R-%TT%0000301">
-                      <when test="0">
-                        <ParameterRefRef RefId="%AID%_P-%TT%00017_R-%TT%0001701" HelpContext="BASE-Verfuegbare-Kanaele" IndentLevel="1" />
-                        <Assign TargetParamRefRef="%AID%_UP-%TT%00001_R-%TT%0000101" SourceParamRefRef="%AID%_P-%TT%00017_R-%TT%0001701" />
-                      </when>
-                      <when test="1">
-                        <ParameterRefRef RefId="%AID%_P-%TT%00018_R-%TT%0001801" HelpContext="BASE-Verfuegbare-Kanaele" IndentLevel="1" />
-                        <Assign TargetParamRefRef="%AID%_UP-%TT%00001_R-%TT%0000101" SourceParamRefRef="%AID%_P-%TT%00018_R-%TT%0001801" />
-                      </when>
-                      <when test="15">
-                        <ParameterRefRef RefId="%AID%_UP-%TT%00001_R-%TT%0000101" HelpContext="BASE-Verfuegbare-Kanaele" IndentLevel="1" />
-                      </when>
-                    </choose>
+                    <ParameterRefRef RefId="%AID%_UP-%TT%00001_R-%TT%0000101" HelpContext="BASE-Verfuegbare-Kanaele" IndentLevel="1" />
                   </when>
                   <when test="%N%">
                     <Assign TargetParamRefRef="%AID%_UP-%TT%00001_R-%TT%0000101" Value="1" />
